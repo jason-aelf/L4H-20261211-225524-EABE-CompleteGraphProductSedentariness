@@ -24,6 +24,30 @@
           "value": "原问比较同一族完全图的两种乘积能否同时具有正的返回振幅下界。单顶点因子可以保留笛卡尔积上的行走，同时使直积上的行走静止。"
         }
       },
+      "review": {
+        "boundary_cases": "With one factor the two adjacency definitions coincide. A one-vertex factor contributes no Cartesian edges and makes the direct adjacency matrix zero. Orders two and one supply the manuscript counterexample.",
+        "correspondence": {
+          "conclusion": "The frozen proposition asserts equivalence in both directions for every family. The frozen manuscript records a pair of orders for which the implication from direct to Cartesian sedentariness fails.",
+          "correspondence": "Both matrices use the same product vertex type, and sedentariness quantifies over each vertex before choosing a bound that holds at every positive time.",
+          "definitions": "The two adjacency predicates expand the Kronecker sum and Kronecker product from Section Two. The diagonal matrix exponential and its complex modulus implement Section One.",
+          "hypotheses": "The family is finite and nonempty, the orders are positive, and equal orders and order one are allowed. The walk uses real positive time in each vertex bound.",
+          "reviewer": "site-review-lfByVg4Uggmjx0XWcaAkNPYGMe3zUDVWBAc4s3HANlE",
+          "scope": "The literal third question permits factors of order one. The paper’s nearby use of nonsingularity for factors of order two applies when the other factors have at least two vertices.",
+          "source_statement": "Section Nine, third research question, on printed and PDF page twenty-seven, compares whether the Cartesian and direct products of the same complete graphs are sedentary."
+        },
+        "dependencies": "The Lean target uses Mathlib matrices, the matrix exponential and the complex norm. The paper definitions specify the interpretation. The twin-amplitude theorem has distinct hypotheses and a different conclusion.",
+        "domains": "Factor counts and orders are positive natural numbers. Vertices are indexed tuples. Adjacency entries and the walk are complex, with a real time and a real lower bound.",
+        "evidence": {
+          "audit_sha256": "516ed782b90fafb2d523f69c6f2b82d436f0a01122ba0f3d9efd4cf7e9c088d3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a83cd3f5d575ced8c35d6d60bc417164733486b46d09519f1d4cf654d4bc3afd"
+        },
+        "nonvacuity": "Every factor is inhabited and finite, so the lower-bound condition ranges over an inhabited finite product. The counterexample satisfies both positivity hypotheses.",
+        "preparer": "site-publication-8eb910f31fdce1a26f8cfeabd4691a57461fdc00",
+        "reviewer": "site-review-lfByVg4Uggmjx0XWcaAkNPYGMe3zUDVWBAc4s3HANlE",
+        "source_sha256": "83dda1304411ca0e0a8021759fa1e09bb2f6631348e713bf41a87d8f84c53593",
+        "target_digest": "25f7a0295c33c01c90732a70d8daa06cc2081b748e7f6b6d115e03b26ec4c6a7"
+      },
       "source": {
         "authors": [
           "Karen Meagher",
@@ -36,7 +60,7 @@
         "revision": "8eb910f31fdce1a26f8cfeabd4691a57461fdc00",
         "sha256": "83dda1304411ca0e0a8021759fa1e09bb2f6631348e713bf41a87d8f84c53593"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "25f7a0295c33c01c90732a70d8daa06cc2081b748e7f6b6d115e03b26ec4c6a7"
     }
   }

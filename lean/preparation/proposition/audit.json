@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A family with one factor and factors of order one satisfy the stated positivity conditions.",
+      "clause": "finite-family",
+      "conclusion": "Both adjacency matrices use the same family of complete factors and the same finite vertex type.",
+      "definitions": "A vertex chooses one of the specified complete graph vertices at each factor index. The dependent product lists precisely such tuples.",
+      "dependencies": "Section Two supplies the complete graph notation and product vertex set, which the finite indexed types implement.",
+      "hypotheses": "The count and every factor order are positive. The same order may occur at more than one index.",
+      "nonvacuity": "The zero vertex label inhabits every positive factor. In particular the family of orders two and one qualifies.",
+      "quantifiers": "All positive natural factor counts and all indexed families of positive natural orders are quantified universally.",
+      "scope_and_credit": "The original third question in Section Nine compares both products of the same finite family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An order-one factor cannot contribute an edge. With one factor the Cartesian product reduces to that factor.",
+      "clause": "cartesian-adjacency",
+      "conclusion": "The test assigns the complex number one exactly to adjacent tuples and zero to all other pairs.",
+      "definitions": "A summand in the iterated Kronecker sum changes one coordinate along an edge. Distinct vertices in a complete factor form an edge.",
+      "dependencies": "Section Two defines the Cartesian adjacency matrix by a Kronecker sum, whose finite iteration gives the coordinate test.",
+      "hypotheses": "The coordinate tests use the fixed positive orders. A tuple has no differing coordinate with itself, so the diagonal entries vanish.",
+      "nonvacuity": "For orders two and one, tuples can differ in the two-vertex coordinate while agreeing in the one-vertex coordinate.",
+      "quantifiers": "For each pair of tuples there must be a coordinate at which they differ and equality at every other coordinate.",
+      "scope_and_credit": "The authors’ Cartesian product is used on the left side of the comparison in their third question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-vertex factor forces agreement at its coordinate for every pair, making the direct adjacency matrix zero.",
+      "clause": "direct-adjacency",
+      "conclusion": "The matrix entry is one exactly when every coordinate differs and zero whenever some coordinate agrees.",
+      "definitions": "The Kronecker product entry multiplies the factor entries. A complete factor contributes one exactly when the two coordinates differ.",
+      "dependencies": "Section Two defines direct adjacency by the Kronecker product. For complete factors the entries give the coordinate test.",
+      "hypotheses": "The family is nonempty, so the universal inequality fails on the diagonal. Each coordinate belongs to a factor of positive order.",
+      "nonvacuity": "There are vertex tuples even when a factor has order one. A single complete factor of order two yields an edge.",
+      "quantifiers": "For every pair of tuples the coordinate inequality must hold at every factor index.",
+      "scope_and_credit": "The authors compare this product in Section Nine. Their Corollary Five dot Thirteen gives a sufficient condition on the direct side.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero adjacency matrix gives the identity transition at all times. Either product has identity transition at time zero.",
+      "clause": "transition-matrix",
+      "conclusion": "The chosen complex diagonal entry is the return amplitude of the adjacency quantum walk at the given vertex and time.",
+      "definitions": "The imaginary unit and the real time multiply the adjacency matrix before the matrix exponential is taken.",
+      "dependencies": "Section One defines the walk by the matrix exponential with positive imaginary time. Lean uses the matrix operator norm scope.",
+      "hypotheses": "Both product matrices have complex entries on a finite vertex type. The lower bound samples positive real times.",
+      "nonvacuity": "The direct product of orders two and one has vertices, and the identity transition gives diagonal entries equal to one.",
+      "quantifiers": "The transition is evaluated at each time in the return bound. Equal row and column indices select the return entry at each vertex.",
+      "scope_and_credit": "The transition matrix defined by the original authors is the walk used in the third question and in the manuscript counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex has constant return amplitude one. A zero at any positive time defeats a strictly positive lower bound.",
+      "clause": "graph-sedentariness",
+      "conclusion": "Graph sedentariness in the paper requires sedentariness at every vertex, as expressed by the predicate.",
+      "definitions": "The norm of the complex diagonal entry is its modulus. A bound at every positive time is equivalent to a bound on the infimum.",
+      "dependencies": "Section One, Equation One dot Two and the following prose define vertex and graph sedentariness for the adjacency walk.",
+      "hypotheses": "The bound and time are strictly positive. The bound may depend on the vertex and the graph.",
+      "nonvacuity": "Both products are inhabited. For orders two and one the direct product realizes bound one while the Cartesian walk has a positive-time zero.",
+      "quantifiers": "For every vertex a real bound may be chosen. The chosen bound applies to all positive real times at that vertex.",
+      "scope_and_credit": "The vertex-by-vertex definition comes from the paper. The frozen topic manuscript records the counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single factor yields the same two graphs. With orders two and one the direct product is sedentary and the Cartesian product fails.",
+      "clause": "product-equivalence",
+      "conclusion": "The proposition states both implications. A failure of either implication for one admissible family disproves the proposition.",
+      "definitions": "Both sides apply the same graph sedentariness predicate to their respective product adjacency matrices.",
+      "dependencies": "Section Nine poses the comparison. Section One defines the predicate and Section Two supplies both adjacency matrices.",
+      "hypotheses": "The family has a positive number of positive-order factors, permits repeated orders and includes order one.",
+      "nonvacuity": "Orders two and one give two vertices and unit direct return amplitude. The Cartesian return amplitude vanishes at half of pi.",
+      "quantifiers": "For every admissible family the equivalence compares graph-level predicates for products of that family.",
+      "scope_and_credit": "Meagher, Monterde, and Nguyen posed the third question. The topic manuscript records its counterexample. The team established a bound for the second question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a83cd3f5d575ced8c35d6d60bc417164733486b46d09519f1d4cf654d4bc3afd",
+  "repository": "lean4human/L4H-20261211-225524-EABE-CompleteGraphProductSedentariness",
+  "reviewer_operation": "site-review-lfByVg4Uggmjx0XWcaAkNPYGMe3zUDVWBAc4s3HANlE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The third question on page twenty-seven is covered by the two implications on the same universally quantified family. The clauses cover the family and vertex type, both product adjacency rules, the transition matrix and the vertex-by-vertex lower bound from Sections One and Two. The order-one case remains in scope and the frozen manuscript records why it refutes the equivalence. The surrounding computation and direct-product results provide context. The twin-amplitude question in the preceding paragraph has its own source and declaration.",
+  "source_digest": "83dda1304411ca0e0a8021759fa1e09bb2f6631348e713bf41a87d8f84c53593",
+  "target_id": "proposition"
+}
