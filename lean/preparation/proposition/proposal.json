@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The family has $k\\ge 1$ factors, with repetitions allowed, and each $n_i\\ge 1$.",
+      "id": "finite-family",
+      "lean_fragment": "∀ (k : ℕ) (n : Fin k → ℕ), 0 < k → (∀ i, 0 < n i) →\n      let V := (i : Fin k) → Fin (n i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the Cartesian product two vertex tuples are adjacent exactly when they differ in exactly one coordinate.",
+      "id": "cartesian-adjacency",
+      "lean_fragment": "let cartesian : Matrix V V ℂ := fun x y =>\n        if ∃ i : Fin k, x i ≠ y i ∧ ∀ j : Fin k, j ≠ i → x j = y j then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the direct product they are adjacent exactly when they differ in every coordinate.",
+      "id": "direct-adjacency",
+      "lean_fragment": "let direct : Matrix V V ℂ := fun x y =>\n        if ∀ i : Fin k, x i ≠ y i then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph with adjacency matrix $A$, set $U(t)=\\exp(itA)$.",
+      "id": "transition-matrix",
+      "lean_fragment": "NormedSpace.exp (t • (Complex.I • A)) u u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph is sedentary if for each vertex $u$ there is a real $C>0$ such that $|U(t)_{uu}|\\ge C$ for every real $t>0$.",
+      "id": "graph-sedentariness",
+      "lean_fragment": "∀ u : V, ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 0 < t →\n          C ≤ ‖NormedSpace.exp (t • (Complex.I • A)) u u‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is their Cartesian product sedentary if and only if their direct product is sedentary?",
+      "id": "product-equivalence",
+      "lean_fragment": "sedentary cartesian ↔ sedentary direct",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8eb910f31fdce1a26f8cfeabd4691a57461fdc00",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses both implications using the adjacency quantum walk. The manuscript gives a counterexample of orders two and one. The direct walk stays at its starting vertex, while the Cartesian return amplitude vanishes at a positive time.",
+      "credit": "Karen Meagher, Hermie Monterde, and Tung T. Nguyen posed the comparison and supplied the graph and walk definitions. The Lean4Human topic manuscript records the counterexample. The TrureTuring bound for strongly cospectral twins answers a separate question.",
+      "motivation": "The authors’ computations suggested that both products of a given family of complete graphs have the same sedentariness status. The question asks whether this persists across all positive factor orders.",
+      "statement": "Let $K_{n_1},\\ldots,K_{n_k}$ be a nonempty finite family of complete graphs. Is their Cartesian product sedentary if and only if their direct product is sedentary? In other words, does\n$$\nK_{n_1}\\mathbin{\\square}\\cdots\\mathbin{\\square}K_{n_k}\\text{ is sedentary}\n\\quad\\Longleftrightarrow\\quad\nK_{n_1}\\times\\cdots\\times K_{n_k}\\text{ is sedentary}\n$$\nhold for every such family?\n\nThe question as printed gives no minimum order for the factors. For the positive orders quantified here, $K_2 \\mathbin{\\square} K_1$ is isomorphic to $K_2$, whose diagonal return amplitude is $\\cos t$ and vanishes at $t=\\pi/2$. The graph $K_2\\times K_1$ is edgeless and its diagonal return amplitude is constantly $1$. This gives a negative answer in the stated scope.",
+      "title": "Sedentariness of Cartesian and direct products of complete graphs"
+    },
+    "zh": {
+      "contribution": "Lean 目标用邻接量子行走写出两种乘积久居性的两个蕴涵。题稿给出二阶和一阶因子的反例。直积上的行走停在起点，笛卡尔积的返回振幅在某个正时间为零。",
+      "credit": "Karen Meagher、Hermie Monterde 与 Tung T. Nguyen 提出该比较并给出图乘积与量子行走的定义。Lean4Human 题稿记载反例。TrureTuring 的强同谱孪生顶点下界对应同节的第二问。",
+      "motivation": "作者的计算表明，同一族完全图的笛卡尔积与直积表现出相同的久居性。原问考察这一现象是否适用于各因子为任意正整数阶的情形。",
+      "statement": "给定非空有限族完全图 $K_{n_1},\\ldots,K_{n_k}$。它们的笛卡尔积是久居图，是否当且仅当它们的直积是久居图？也就是说，对每一族这样的完全图，是否都有\n$$\nK_{n_1}\\mathbin{\\square}\\cdots\\mathbin{\\square}K_{n_k}\\text{ 是久居图}\n\\quad\\Longleftrightarrow\\quad\nK_{n_1}\\times\\cdots\\times K_{n_k}\\text{ 是久居图}\n$$\n\n原问未规定因子阶数的下限。在这里量化的正整数阶范围内，$K_2\\mathbin{\\square}K_1$ 与 $K_2$ 同构，其对角返回振幅为 $\\cos t$，在 $t=\\pi/2$ 时为零。$K_2\\times K_1$ 是无边图，其对角返回振幅恒为 $1$。因此，所述范围内的答案是否定的。",
+      "title": "完全图的笛卡尔积与直积的久居性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-225524-EABE-CompleteGraphProductSedentariness",
+  "review_scope": {
+    "boundary_cases": "With one factor the two adjacency definitions coincide. A one-vertex factor contributes no Cartesian edges and makes the direct adjacency matrix zero. Orders two and one supply the manuscript counterexample.",
+    "correspondence": {
+      "conclusion": "The frozen proposition asserts equivalence in both directions for every family. The frozen manuscript records a pair of orders for which the implication from direct to Cartesian sedentariness fails.",
+      "correspondence": "Both matrices use the same product vertex type, and sedentariness quantifies over each vertex before choosing a bound that holds at every positive time.",
+      "definitions": "The two adjacency predicates expand the Kronecker sum and Kronecker product from Section Two. The diagonal matrix exponential and its complex modulus implement Section One.",
+      "hypotheses": "The family is finite and nonempty, the orders are positive, and equal orders and order one are allowed. The walk uses real positive time in each vertex bound.",
+      "reviewer": "site-review-lfByVg4Uggmjx0XWcaAkNPYGMe3zUDVWBAc4s3HANlE",
+      "scope": "The literal third question permits factors of order one. The paper’s nearby use of nonsingularity for factors of order two applies when the other factors have at least two vertices.",
+      "source_statement": "Section Nine, third research question, on printed and PDF page twenty-seven, compares whether the Cartesian and direct products of the same complete graphs are sedentary."
+    },
+    "dependencies": "The Lean target uses Mathlib matrices, the matrix exponential and the complex norm. The paper definitions specify the interpretation. The twin-amplitude theorem has distinct hypotheses and a different conclusion.",
+    "domains": "Factor counts and orders are positive natural numbers. Vertices are indexed tuples. Adjacency entries and the walk are complex, with a real time and a real lower bound.",
+    "nonvacuity": "Every factor is inhabited and finite, so the lower-bound condition ranges over an inhabited finite product. The counterexample satisfies both positivity hypotheses.",
+    "preparer": "site-publication-8eb910f31fdce1a26f8cfeabd4691a57461fdc00",
+    "reviewer": "site-review-lfByVg4Uggmjx0XWcaAkNPYGMe3zUDVWBAc4s3HANlE",
+    "source_sha256": "83dda1304411ca0e0a8021759fa1e09bb2f6631348e713bf41a87d8f84c53593",
+    "target_digest": "25f7a0295c33c01c90732a70d8daa06cc2081b748e7f6b6d115e03b26ec4c6a7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Karen Meagher",
+      "Hermie Monterde",
+      "Tung T. Nguyen"
+    ],
+    "locator": "Section Nine, third research question, printed and PDF page twenty-seven, paragraph on the Cartesian and direct products of the same complete graphs.",
+    "path": "README.md",
+    "prior_credit": "The authors define graph sedentariness and both products in the opening sections. They give a sufficient condition for direct products in Corollary Five dot Thirteen and report the computation that motivated their question in Section Nine.",
+    "revision": "8eb910f31fdce1a26f8cfeabd4691a57461fdc00",
+    "sha256": "83dda1304411ca0e0a8021759fa1e09bb2f6631348e713bf41a87d8f84c53593"
+  },
+  "source_digest": "83dda1304411ca0e0a8021759fa1e09bb2f6631348e713bf41a87d8f84c53593",
+  "sources": {
+    "README.md": {
+      "sha256": "83dda1304411ca0e0a8021759fa1e09bb2f6631348e713bf41a87d8f84c53593"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.L2Operator\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (k : ℕ) (n : Fin k → ℕ), 0 < k → (∀ i, 0 < n i) →\n      let V := (i : Fin k) → Fin (n i)\n      let cartesian : Matrix V V ℂ := fun x y =>\n        if ∃ i : Fin k, x i ≠ y i ∧ ∀ j : Fin k, j ≠ i → x j = y j then 1 else 0\n      let direct : Matrix V V ℂ := fun x y =>\n        if ∀ i : Fin k, x i ≠ y i then 1 else 0\n      let sedentary (A : Matrix V V ℂ) : Prop :=\n        ∀ u : V, ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 0 < t →\n          C ≤ ‖NormedSpace.exp (t • (Complex.I • A)) u u‖\n      sedentary cartesian ↔ sedentary direct\n",
+    "state": "preparing",
+    "target_digest": "25f7a0295c33c01c90732a70d8daa06cc2081b748e7f6b6d115e03b26ec4c6a7"
+  },
+  "target_id": "proposition"
+}
